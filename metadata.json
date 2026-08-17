@@ -1,0 +1,6 @@
+{
+  "name": "Dr. Deepal's Dental Clinic",
+  "description": "Premium dental clinic in Malabar Hill, Mumbai by Dr. Deepal offering personalized, gentle, and modern dental care.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

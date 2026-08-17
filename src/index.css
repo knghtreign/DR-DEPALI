@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-forest: #163A34;
+    --color-ivory: #F7F3EA;
+    --color-terracotta: #B56F5B;
+    --color-soft-neutral: #E8E4DC;
+    --color-white: #FFFFFF;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: var(--color-ivory);
+    color: var(--color-forest);
+    overflow-x: hidden;
+  }
+}
+
+/* ==========================================================================
+   GLASSMORPHISM SPECIFICATION
+   - background: rgba(255, 255, 255, 0.50 - 0.70)
+   - backdrop-filter: blur(20px - 28px)
+   - border: 1px solid rgba(255, 255, 255, 0.55)
+   - box-shadow: 0 18px 50px rgba(22, 58, 52, 0.10)
+   ========================================================================== */
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(24px) saturate(135%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 18px 50px rgba(22, 58, 52, 0.08);
+}
+
+.glass-panel-deep {
+  background: rgba(22, 58, 52, 0.72);
+  backdrop-filter: blur(26px) saturate(135%);
+  -webkit-backdrop-filter: blur(26px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.28);
+}
+
+.glass-panel-translucent {
+  background: rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(22px) saturate(130%);
+  -webkit-backdrop-filter: blur(22px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.50);
+  box-shadow: 0 14px 40px rgba(22, 58, 52, 0.06);
+}
+
+/* ==========================================================================
+   INTERACTIVE ANIMATION STYLES & MICRO-INTERACTIONS
+   ========================================================================== */
+
+/* 6. Hover Lift */
+.hover-lift {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-5px) scale(1.015);
+  box-shadow: 0 24px 60px rgba(22, 58, 52, 0.14);
+  border-color: rgba(181, 111, 91, 0.45);
+}
+
+/* 7. Image Hover Zoom */
+.image-hover-zoom {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .image-hover-zoom {
+  transform: scale(1.04);
+}
+
+/* 8. Button Micro-Interactions */
+.btn-primary {
+  background-color: #B56F5B;
+  color: #FFFFFF;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+  box-shadow: 0 8px 24px rgba(181, 111, 91, 0.28);
+}
+.btn-primary:hover {
+  background-color: #a4614e;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(181, 111, 91, 0.38);
+}
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-secondary-outline {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #163A34;
+  border: 1px solid rgba(22, 58, 52, 0.25);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 4px 16px rgba(22, 58, 52, 0.05);
+}
+.btn-secondary-outline:hover {
+  background: #FFFFFF;
+  border-color: #163A34;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(22, 58, 52, 0.12);
+}
+.btn-secondary-outline:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* 9. Arrow Micro-Interaction */
+.arrow-micro {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .arrow-micro {
+  transform: translateX(5px);
+}
+
+/* 11. Glass Shimmer Sweep */
+.glass-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.glass-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 65%
+  );
+  transform: rotate(30deg) translateX(-100%);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.glass-shimmer:hover::after {
+  transform: rotate(30deg) translateX(100%);
+}
+
+/* 3. Masking & Image Reveal */
+.img-reveal-container {
+  clip-path: inset(0% 0% 0% 0% round 1.5rem);
+  transition: clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Scroll Reveal Classes managed by IntersectionObserver */
+.reveal-fade-up {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-fade-up.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-slide-left {
+  opacity: 0;
+  transform: translateX(-35px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-slide-left.is-revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-slide-right {
+  opacity: 0;
+  transform: translateX(35px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-slide-right.is-revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-glass-card {
+  opacity: 0;
+  transform: translateY(20px) scale(0.92);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-glass-card.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.reveal-img-mask {
+  opacity: 0;
+  transform: scale(1.05);
+  clip-path: inset(10% 10% 10% 10% round 1.5rem);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform, clip-path;
+}
+.reveal-img-mask.is-revealed {
+  opacity: 1;
+  transform: scale(1);
+  clip-path: inset(0% 0% 0% 0% round 1.5rem);
+}
+
+/* Stagger delay utilities */
+.delay-0 { transition-delay: 0ms; }
+.delay-90 { transition-delay: 90ms; }
+.delay-100 { transition-delay: 100ms; }
+.delay-180 { transition-delay: 180ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-260 { transition-delay: 260ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+
+/* Custom scrollbar matching 3-color palette */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F3EA;
+}
+::-webkit-scrollbar-thumb {
+  background: #B56F5B;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #163A34;
+}
